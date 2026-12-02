@@ -1190,7 +1190,7 @@
         "upperBound": "125",
         "lowerBound": "65"
       },
-      "fpEnabled": true,
+      "fpEnabled": false,
       "id": "kwVAOnYRB",
       "position": {
         "x": 1545.040757623665,
@@ -1259,7 +1259,7 @@
         "upperBound": "101",
         "lowerBound": "99"
       },
-      "fpEnabled": true,
+      "fpEnabled": false,
       "id": "bDvGHgzR2",
       "position": {
         "x": 1567.6826995424333,
@@ -1688,39 +1688,101 @@
       "sourceRepo": "Community",
       "pluginName": "ffmpegCommandStart",
       "version": "1.0.0",
+      "fpEnabled": true,
       "id": "db5hDxgS-",
       "position": {
         "x": 660,
         "y": -120
-      },
-      "fpEnabled": true
+      }
     },
     {
       "name": "Execute",
       "sourceRepo": "Community",
       "pluginName": "ffmpegCommandExecute",
       "version": "1.0.0",
+      "fpEnabled": true,
       "id": "6UkyUKnW0",
       "position": {
         "x": 660,
         "y": 48
-      },
-      "fpEnabled": true
+      }
     },
     {
       "name": "Normalize Audio Language ger to deu",
       "sourceRepo": "Community",
       "pluginName": "ffmpegCommandCustomArguments",
       "version": "1.0.0",
+      "inputsDB": {
+        "outputArguments": "-c copy -metadata:s:a:m:language:ger language=deu"
+      },
+      "fpEnabled": true,
       "id": "fSfgaL0o6",
       "position": {
         "x": 660,
         "y": -48
+      }
+    },
+    {
+      "name": "Compare File Duration Ratio",
+      "sourceRepo": "Community",
+      "pluginName": "compareFileDurationRatio",
+      "version": "1.0.0",
+      "inputsDB": {
+        "greaterThan": "99",
+        "lessThan": "101"
       },
       "fpEnabled": true,
-      "inputsDB": {
-        "outputArguments": "-metadata:s:a:m:language:ger language=deu"
+      "id": "sifK5IHDF",
+      "position": {
+        "x": 1380,
+        "y": 2184
       }
+    },
+    {
+      "name": "Compare File Size Ratio",
+      "sourceRepo": "Community",
+      "pluginName": "compareFileSizeRatio",
+      "version": "2.0.0",
+      "inputsDB": {
+        "greaterThan": "65",
+        "lessThan": "125"
+      },
+      "fpEnabled": true,
+      "id": "jTC8pLLp4",
+      "position": {
+        "x": 1368,
+        "y": 2280
+      }
+    },
+    {
+      "name": "Check Stream Property",
+      "sourceRepo": "Community",
+      "pluginName": "checkStreamProperty",
+      "version": "1.0.0",
+      "inputsDB": {
+        "streamType": "audio",
+        "propertyToCheck": "tags.language",
+        "condition": "equals",
+        "valuesToMatch": "ger"
+      },
+      "fpEnabled": true,
+      "id": "-2n4JUsM8",
+      "position": {
+        "x": 732,
+        "y": -252
+      }
+    },
+    {
+      "name": "Fail Flow",
+      "sourceRepo": "Community",
+      "pluginName": "failFlow",
+      "version": "1.0.0",
+      "id": "3Cve1ieTn",
+      "position": {
+        "x": 888,
+        "y": 72
+      },
+      "fpEnabled": true
     }
   ],
   "flowEdges": [
@@ -2059,13 +2121,6 @@
       "target": "53mI-wB1V",
       "targetHandle": null,
       "id": "eh9DtqEYe"
-    },
-    {
-      "source": "LSeLIvmgj",
-      "sourceHandle": "1",
-      "target": "bDvGHgzR2",
-      "targetHandle": null,
-      "id": "BfvRRY4kg"
     },
     {
       "source": "k6toH0oxu",
@@ -3006,11 +3061,109 @@
       "id": "2CmXqiJ8o"
     },
     {
-      "source": "UkaM2tC3h",
+      "source": "sifK5IHDF",
+      "sourceHandle": "err1",
+      "target": "5ynOIH5pQ",
+      "targetHandle": null,
+      "id": "PNMTtKJ6_"
+    },
+    {
+      "source": "LSeLIvmgj",
+      "sourceHandle": "1",
+      "target": "sifK5IHDF",
+      "targetHandle": null,
+      "id": "4GBY8xY1a"
+    },
+    {
+      "source": "sifK5IHDF",
+      "sourceHandle": "1",
+      "target": "jTC8pLLp4",
+      "targetHandle": null,
+      "id": "PJr5k-7Kt"
+    },
+    {
+      "source": "jTC8pLLp4",
+      "sourceHandle": "err1",
+      "target": "Tv4RkmGJt",
+      "targetHandle": null,
+      "id": "A7QGZ3ALG"
+    },
+    {
+      "source": "jTC8pLLp4",
+      "sourceHandle": "1",
+      "target": "-G67OyKM7",
+      "targetHandle": null,
+      "id": "CdZv7uDLN"
+    },
+    {
+      "source": "jTC8pLLp4",
+      "sourceHandle": "3",
+      "target": "Tv4RkmGJt",
+      "targetHandle": null,
+      "id": "6OP6S2-cy"
+    },
+    {
+      "source": "jTC8pLLp4",
+      "sourceHandle": "2",
+      "target": "Tv4RkmGJt",
+      "targetHandle": null,
+      "id": "rqoFp9PTI"
+    },
+    {
+      "source": "sifK5IHDF",
+      "sourceHandle": "3",
+      "target": "5ynOIH5pQ",
+      "targetHandle": null,
+      "id": "wbTq-M-r9"
+    },
+    {
+      "source": "sifK5IHDF",
+      "sourceHandle": "2",
+      "target": "5ynOIH5pQ",
+      "targetHandle": null,
+      "id": "PL8TXq51B"
+    },
+    {
+      "source": "-2n4JUsM8",
+      "sourceHandle": "1",
+      "target": "db5hDxgS-",
+      "targetHandle": null,
+      "id": "zqbVjUeD7"
+    },
+    {
+      "source": "-2n4JUsM8",
+      "sourceHandle": "2",
+      "target": "CONVERT_ALL_SURROUND_TO_AC3",
+      "targetHandle": null,
+      "id": "JlgX1Ct5m"
+    },
+    {
+      "source": "-2n4JUsM8",
+      "sourceHandle": "err1",
+      "target": "CONVERT_ALL_SURROUND_TO_AC3",
+      "targetHandle": null,
+      "id": "myq9aZHol"
+    },
+    {
+      "source": "6UkyUKnW0",
       "sourceHandle": "1",
       "target": "CONVERT_ALL_SURROUND_TO_AC3",
       "targetHandle": null,
-      "id": "-slCwMBS5"
+      "id": "E-Fj0XatY"
+    },
+    {
+      "source": "UkaM2tC3h",
+      "sourceHandle": "1",
+      "target": "-2n4JUsM8",
+      "targetHandle": null,
+      "id": "jiLIdrUOs"
+    },
+    {
+      "source": "6UkyUKnW0",
+      "sourceHandle": "err1",
+      "target": "3Cve1ieTn",
+      "targetHandle": null,
+      "id": "bmhxqXOTd"
     }
   ]
 }
