@@ -5,6 +5,112 @@
   "tags": "",
   "flowPlugins": [
     {
+      "name": "🧠 0) SOURCE HEALTH CHECK",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "6J_UepXDe",
+      "position": {
+        "x": 1392,
+        "y": 96
+      }
+    },
+    {
+      "name": "🧠 | ❓ Is Source Health Check Enabled?",
+      "sourceRepo": "Community",
+      "pluginName": "checkFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "{{{args.userVariables.library.enable_health_check}}}",
+        "value": "true",
+        "condition": "=="
+      },
+      "fpEnabled": true,
+      "id": "Kx0d3oCLK",
+      "position": {
+        "x": 1600,
+        "y": 96
+      }
+    },
+    {
+      "name": "🧠 | ❓ Has Source Already Passed Health Check?",
+      "sourceRepo": "Community",
+      "pluginName": "checkFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "source_health_check_passed",
+        "value": "true",
+        "condition": "=="
+      },
+      "fpEnabled": true,
+      "id": "HdzjApe1k",
+      "position": {
+        "x": 1812,
+        "y": 96
+      }
+    },
+    {
+      "name": "🧠 | 🛫 Go To Health Check Flow",
+      "sourceRepo": "Community",
+      "pluginName": "goToFlow",
+      "version": "2.0.0",
+      "inputsDB": {
+        "flowId": "ZnDOFjAoK",
+        "pluginId": "zqmJy2RrV"
+      },
+      "fpEnabled": true,
+      "id": "2_CsLLPRj",
+      "position": {
+        "x": 2024,
+        "y": 96
+      }
+    },
+    {
+      "name": "🧠 | 🛬 Returned from Health Check Flow",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "IR9QfDDRl",
+      "position": {
+        "x": 2236,
+        "y": 96
+      }
+    },
+    {
+      "name": "🧠 | ❓ Did Source Health Check Pass?",
+      "sourceRepo": "Community",
+      "pluginName": "checkFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "source_health_check_passed",
+        "value": "true",
+        "condition": "=="
+      },
+      "fpEnabled": true,
+      "id": "vwt3H0WRu",
+      "position": {
+        "x": 2448,
+        "y": 96
+      }
+    },
+    {
+      "name": "🧠 | ☠️ Source Health Check Failed",
+      "sourceRepo": "Community",
+      "pluginName": "failFlow",
+      "version": "1.0.0",
+      "inputsDB": {
+        "reason": "Source health check failed or did not complete."
+      },
+      "fpEnabled": true,
+      "id": "hcFailCtl",
+      "position": {
+        "x": 2660,
+        "y": 12
+      }
+    },
+    {
       "name": "<----- Remove for single-node setup",
       "sourceRepo": "Community",
       "pluginName": "comment",
@@ -956,7 +1062,7 @@
     {
       "source": "JqxAaZQvt",
       "sourceHandle": "1",
-      "target": "r2AHO6udX",
+      "target": "6J_UepXDe",
       "targetHandle": null,
       "id": "OQLrevFVK"
     },
@@ -1281,6 +1387,90 @@
       "target": "U0uFOidd0",
       "targetHandle": null,
       "id": "fwLJbW_ma"
+    },
+    {
+      "source": "6J_UepXDe",
+      "sourceHandle": "1",
+      "target": "Kx0d3oCLK",
+      "targetHandle": null,
+      "id": "oCdVxQ1In"
+    },
+    {
+      "source": "Kx0d3oCLK",
+      "sourceHandle": "1",
+      "target": "HdzjApe1k",
+      "targetHandle": null,
+      "id": "4gELYQ0YI"
+    },
+    {
+      "source": "Kx0d3oCLK",
+      "sourceHandle": "2",
+      "target": "r2AHO6udX",
+      "targetHandle": null,
+      "id": "hcSkipOff"
+    },
+    {
+      "source": "HdzjApe1k",
+      "sourceHandle": "2",
+      "target": "2_CsLLPRj",
+      "targetHandle": null,
+      "id": "15mlbSJZ5"
+    },
+    {
+      "source": "HdzjApe1k",
+      "sourceHandle": "1",
+      "target": "r2AHO6udX",
+      "targetHandle": null,
+      "id": "hcSkipDone"
+    },
+    {
+      "source": "2_CsLLPRj",
+      "sourceHandle": "err1",
+      "target": "hcFailCtl",
+      "targetHandle": null,
+      "id": "4J_HXpT5d"
+    },
+    {
+      "source": "IR9QfDDRl",
+      "sourceHandle": "1",
+      "target": "vwt3H0WRu",
+      "targetHandle": null,
+      "id": "6Rzji7TMX"
+    },
+    {
+      "source": "vwt3H0WRu",
+      "sourceHandle": "1",
+      "target": "r2AHO6udX",
+      "targetHandle": null,
+      "id": "hcReturnOK"
+    },
+    {
+      "source": "vwt3H0WRu",
+      "sourceHandle": "2",
+      "target": "hcFailCtl",
+      "targetHandle": null,
+      "id": "hcReturnBad"
+    },
+    {
+      "source": "Kx0d3oCLK",
+      "sourceHandle": "err1",
+      "target": "hcFailCtl",
+      "targetHandle": null,
+      "id": "hcEnabledErr"
+    },
+    {
+      "source": "HdzjApe1k",
+      "sourceHandle": "err1",
+      "target": "hcFailCtl",
+      "targetHandle": null,
+      "id": "hcDoneErr"
+    },
+    {
+      "source": "vwt3H0WRu",
+      "sourceHandle": "err1",
+      "target": "hcFailCtl",
+      "targetHandle": null,
+      "id": "hcGuardErr"
     }
   ]
 }
