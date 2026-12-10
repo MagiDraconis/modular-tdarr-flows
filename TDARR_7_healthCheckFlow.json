@@ -1,82 +1,360 @@
 {
   "_id": "ZnDOFjAoK",
-  "name": "❤️ Healh Check",
-  "description": "❤️ Healh Check",
+  "name": "❤️ Handle Health Check",
+  "description": "❤️ Handle Health Check",
   "tags": "",
   "flowPlugins": [
     {
-      "name": "Input File",
+      "name": "❤️ | ⬇️ Input File",
       "sourceRepo": "Community",
       "pluginName": "inputFile",
       "version": "1.0.0",
+      "inputsDB": {
+        "fileAccessChecks": "true"
+      },
+      "fpEnabled": true,
       "id": "X5IkAGeEW",
       "position": {
         "x": 360,
         "y": 120
-      },
-      "fpEnabled": true,
-      "inputsDB": {
-        "fileAccessChecks": "true"
       }
     },
     {
-      "name": "Copy to Working Directory",
+      "name": "❤️ | 🪪 Set standalone entry",
       "sourceRepo": "Community",
-      "pluginName": "copyToWorkDirectory",
+      "pluginName": "setFlowVariable",
       "version": "1.0.0",
-      "id": "e0ZWbV56y",
+      "inputsDB": {
+        "variable": "source_health_check_from_controller",
+        "value": "false"
+      },
+      "fpEnabled": true,
+      "id": "hcStandalone",
       "position": {
         "x": 360,
-        "y": 204
-      },
-      "fpEnabled": true
+        "y": 228
+      }
     },
     {
-      "name": "Entry point from another flow",
+      "name": "❤️ | 🛬 Entry point from Controller Flow",
       "sourceRepo": "Community",
       "pluginName": "comment",
       "version": "1.0.0",
+      "fpEnabled": true,
       "id": "zqmJy2RrV",
       "position": {
-        "x": 624,
-        "y": 192
-      },
-      "fpEnabled": true
+        "x": 720,
+        "y": 120
+      }
     },
     {
-      "name": "🚀🚀🚀 BEGINNING WORK ON AUDIO CLEANING 🚀🚀🚀",
+      "name": "❤️ | 🪪 Set controller entry",
+      "sourceRepo": "Community",
+      "pluginName": "setFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "source_health_check_from_controller",
+        "value": "true"
+      },
+      "fpEnabled": true,
+      "id": "hcController",
+      "position": {
+        "x": 720,
+        "y": 228
+      }
+    },
+    {
+      "name": "❤️ | 🚀 BEGINNING SOURCE HEALTH CHECK",
       "sourceRepo": "Community",
       "pluginName": "comment",
       "version": "1.0.0",
+      "fpEnabled": true,
       "id": "sdbYv5S2a",
       "position": {
         "x": 540,
-        "y": 312
+        "y": 336
+      }
+    },
+    {
+      "name": "❤️ | ❓ Is Source Health Check Enabled?",
+      "sourceRepo": "Community",
+      "pluginName": "checkFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "{{{args.userVariables.library.enable_health_check}}}",
+        "value": "true",
+        "condition": "=="
       },
-      "fpEnabled": true
+      "fpEnabled": true,
+      "id": "hcEnabled",
+      "position": {
+        "x": 540,
+        "y": 444
+      }
+    },
+    {
+      "name": "❤️ | ❓ Has Source Already Passed Health Check?",
+      "sourceRepo": "Community",
+      "pluginName": "checkFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "source_health_check_passed",
+        "value": "true",
+        "condition": "=="
+      },
+      "fpEnabled": true,
+      "id": "hcChecked",
+      "position": {
+        "x": 540,
+        "y": 552
+      }
+    },
+    {
+      "name": "❤️ | 🩺 Run Quick Health Check",
+      "sourceRepo": "Community",
+      "pluginName": "runHealthCheck",
+      "version": "1.0.0",
+      "inputsDB": {
+        "type": "quick"
+      },
+      "fpEnabled": true,
+      "id": "hcRunQuick",
+      "position": {
+        "x": 540,
+        "y": 660
+      }
+    },
+    {
+      "name": "❤️ | 🪪 Set source_health_check_passed = true",
+      "sourceRepo": "Community",
+      "pluginName": "setFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "source_health_check_passed",
+        "value": "true"
+      },
+      "fpEnabled": true,
+      "id": "hcSetPassed",
+      "position": {
+        "x": 540,
+        "y": 768
+      }
+    },
+    {
+      "name": "❤️ | ✅ SOURCE HEALTH CHECK COMPLETE",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "hcComplete",
+      "position": {
+        "x": 540,
+        "y": 876
+      }
+    },
+    {
+      "name": "❤️ | ❓ Did we come here from the Controller Flow?",
+      "sourceRepo": "Community",
+      "pluginName": "checkFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "source_health_check_from_controller",
+        "value": "true",
+        "condition": "=="
+      },
+      "fpEnabled": true,
+      "id": "hcOrigin",
+      "position": {
+        "x": 540,
+        "y": 984
+      }
+    },
+    {
+      "name": "❤️ | 🛫 Return to Controller Flow",
+      "sourceRepo": "Community",
+      "pluginName": "goToFlow",
+      "version": "2.0.0",
+      "inputsDB": {
+        "flowId": "F4KO4luxb",
+        "pluginId": "IR9QfDDRl"
+      },
+      "fpEnabled": true,
+      "id": "hcBackCtl",
+      "position": {
+        "x": 540,
+        "y": 1092
+      }
+    },
+    {
+      "name": "❤️ | ☠️ Source Health Check Failed",
+      "sourceRepo": "Community",
+      "pluginName": "failFlow",
+      "version": "1.0.0",
+      "inputsDB": {
+        "reason": "Source health check failed. Processing stopped before transcoding."
+      },
+      "fpEnabled": true,
+      "id": "hcFailSub",
+      "position": {
+        "x": 912,
+        "y": 768
+      }
     }
   ],
   "flowEdges": [
     {
       "source": "X5IkAGeEW",
       "sourceHandle": "1",
-      "target": "e0ZWbV56y",
+      "target": "hcStandalone",
       "targetHandle": null,
       "id": "_sH7YYnsC"
     },
     {
-      "source": "e0ZWbV56y",
+      "source": "hcStandalone",
       "sourceHandle": "1",
       "target": "sdbYv5S2a",
       "targetHandle": null,
-      "id": "We-8Dzgfg"
+      "id": "hcInputEntry"
     },
     {
       "source": "zqmJy2RrV",
       "sourceHandle": "1",
-      "target": "sdbYv5S2a",
+      "target": "hcController",
       "targetHandle": null,
       "id": "tKfF-fEnt"
+    },
+    {
+      "source": "hcController",
+      "sourceHandle": "1",
+      "target": "sdbYv5S2a",
+      "targetHandle": null,
+      "id": "hcCtlEntry"
+    },
+    {
+      "source": "sdbYv5S2a",
+      "sourceHandle": "1",
+      "target": "hcEnabled",
+      "targetHandle": null,
+      "id": "hcBegin"
+    },
+    {
+      "source": "hcEnabled",
+      "sourceHandle": "1",
+      "target": "hcChecked",
+      "targetHandle": null,
+      "id": "hcEnabledYes"
+    },
+    {
+      "source": "hcEnabled",
+      "sourceHandle": "2",
+      "target": "hcOrigin",
+      "targetHandle": null,
+      "id": "hcEnabledNo"
+    },
+    {
+      "source": "hcChecked",
+      "sourceHandle": "1",
+      "target": "hcComplete",
+      "targetHandle": null,
+      "id": "hcAlready"
+    },
+    {
+      "source": "hcChecked",
+      "sourceHandle": "2",
+      "target": "hcRunQuick",
+      "targetHandle": null,
+      "id": "hcNotYet"
+    },
+    {
+      "source": "hcRunQuick",
+      "sourceHandle": "1",
+      "target": "hcSetPassed",
+      "targetHandle": null,
+      "id": "hcRunOK"
+    },
+    {
+      "source": "hcRunQuick",
+      "sourceHandle": "err1",
+      "target": "hcFailSub",
+      "targetHandle": null,
+      "id": "hcRunError"
+    },
+    {
+      "source": "hcSetPassed",
+      "sourceHandle": "1",
+      "target": "hcComplete",
+      "targetHandle": null,
+      "id": "hcSetOK"
+    },
+    {
+      "source": "hcComplete",
+      "sourceHandle": "1",
+      "target": "hcOrigin",
+      "targetHandle": null,
+      "id": "hcCompleteNext"
+    },
+    {
+      "source": "hcOrigin",
+      "sourceHandle": "1",
+      "target": "hcBackCtl",
+      "targetHandle": null,
+      "id": "hcOriginYes"
+    },
+    {
+      "source": "X5IkAGeEW",
+      "sourceHandle": "err1",
+      "target": "hcFailSub",
+      "targetHandle": null,
+      "id": "hcInputErr"
+    },
+    {
+      "source": "hcStandalone",
+      "sourceHandle": "err1",
+      "target": "hcFailSub",
+      "targetHandle": null,
+      "id": "hcStandaloneErr"
+    },
+    {
+      "source": "hcController",
+      "sourceHandle": "err1",
+      "target": "hcFailSub",
+      "targetHandle": null,
+      "id": "hcControllerErr"
+    },
+    {
+      "source": "hcEnabled",
+      "sourceHandle": "err1",
+      "target": "hcFailSub",
+      "targetHandle": null,
+      "id": "hcSubEnabledErr"
+    },
+    {
+      "source": "hcChecked",
+      "sourceHandle": "err1",
+      "target": "hcFailSub",
+      "targetHandle": null,
+      "id": "hcSubDoneErr"
+    },
+    {
+      "source": "hcSetPassed",
+      "sourceHandle": "err1",
+      "target": "hcFailSub",
+      "targetHandle": null,
+      "id": "hcSetErr"
+    },
+    {
+      "source": "hcOrigin",
+      "sourceHandle": "err1",
+      "target": "hcFailSub",
+      "targetHandle": null,
+      "id": "hcOriginErr"
+    },
+    {
+      "source": "hcBackCtl",
+      "sourceHandle": "err1",
+      "target": "hcFailSub",
+      "targetHandle": null,
+      "id": "hcBackErr"
     }
   ]
 }
