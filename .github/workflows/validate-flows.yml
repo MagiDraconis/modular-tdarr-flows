@@ -1,0 +1,123 @@
+name: Validate Tdarr flows
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate flow JSON and references
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Validate Tdarr flows
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          function validateFlows(files) {
+            const errors = [], warnings = [], flows = new Map(), queue = [], seen = new Set();
+            const validId = value => typeof value === "string" && value.trim().length > 0;
+            if (!files.length) errors.push("No TDARR_*Flow.json files found.");
+            for (const {name, data} of files) {
+              if (!data || !validId(data._id) || !Array.isArray(data.flowPlugins) || !Array.isArray(data.flowEdges)) {
+                errors.push(`${name}: invalid flow structure`);
+                continue;
+              }
+              if (flows.has(data._id)) {
+                errors.push(`${name}: duplicate flow ID`);
+                continue;
+              }
+              const nodes = new Map(), edges = new Map(), edgeIds = new Set(), outputs = new Set();
+              flows.set(data._id, {name, nodes, edges});
+              for (const node of data.flowPlugins) {
+                if (!node || !validId(node.id) || !validId(node.pluginName) || !validId(node.version) || !validId(node.sourceRepo)) {
+                  errors.push(`${name}: invalid plugin structure`);
+                  continue;
+                }
+                if (nodes.has(node.id)) errors.push(`${name}: duplicate plugin ID ${node.id}`);
+                nodes.set(node.id, node);
+                if (node.fpEnabled !== false && ["inputFile", "onFlowError"].includes(node.pluginName)) {
+                  queue.push([data._id, node.id]);
+                }
+              }
+              if (!nodes.size) errors.push(`${name}: no plugins`);
+              for (const edge of data.flowEdges) {
+                if (!edge || !validId(edge.id) || !validId(edge.source) || !validId(edge.target) || !validId(edge.sourceHandle)) {
+                  errors.push(`${name}: invalid edge structure`);
+                  continue;
+                }
+                if (edgeIds.has(edge.id)) errors.push(`${name}: duplicate edge ID ${edge.id}`);
+                edgeIds.add(edge.id);
+                if (!nodes.has(edge.source) || !nodes.has(edge.target)) {
+                  errors.push(`${name}: edge ${edge.id} references a missing plugin`);
+                  continue;
+                }
+                const output = JSON.stringify([edge.source, edge.sourceHandle]);
+                if (outputs.has(output)) errors.push(`${name}: multiple edges from ${edge.source} output ${edge.sourceHandle}`);
+                outputs.add(output);
+                if (!edges.has(edge.source)) edges.set(edge.source, []);
+                edges.get(edge.source).push(edge.target);
+              }
+            }
+            for (const {name, nodes} of flows.values()) {
+              for (const node of nodes.values()) {
+                if (node.fpEnabled === false || node.pluginName !== "goToFlow") continue;
+                const target = flows.get(node.inputsDB?.flowId);
+                if (!target) errors.push(`${name}: goToFlow ${node.id} references a missing flow`);
+                else if (node.inputsDB?.pluginId && !target.nodes.has(node.inputsDB.pluginId)) {
+                  errors.push(`${name}: goToFlow ${node.id} references a missing target plugin`);
+                }
+              }
+            }
+            for (let i = 0; i < queue.length; i++) {
+              const [flowId, nodeId] = queue[i], key = JSON.stringify([flowId, nodeId]);
+              if (seen.has(key)) continue;
+              seen.add(key);
+              const flow = flows.get(flowId), node = flow?.nodes.get(nodeId);
+              if (!node) continue;
+              for (const target of flow.edges.get(nodeId) || []) queue.push([flowId, target]);
+              if (node.fpEnabled !== false && node.pluginName === "goToFlow") {
+                const targetId = node.inputsDB?.flowId, targetFlow = flows.get(targetId);
+                if (node.inputsDB?.pluginId) queue.push([targetId, node.inputsDB.pluginId]);
+                else if (targetFlow) {
+                  for (const target of targetFlow.nodes.values()) {
+                    if (target.fpEnabled !== false && target.pluginName === "inputFile") queue.push([targetId, target.id]);
+                  }
+                }
+              }
+            }
+            for (const [flowId, {name, nodes}] of flows) {
+              for (const node of nodes.values()) {
+                if (node.fpEnabled === false || node.pluginName === "comment" || seen.has(JSON.stringify([flowId, node.id]))) continue;
+                warnings.push(`${name}: unreachable enabled plugin ${node.id} (${node.pluginName})`);
+              }
+            }
+            return {errors, warnings};
+          }
+          
+          const files = [];
+          let invalid = false;
+          for (const name of fs.readdirSync(".").filter(name => /^TDARR_.*Flow\.json$/.test(name)).sort()) {
+            try {
+              files.push({name, data: JSON.parse(fs.readFileSync(name, "utf8"))});
+            } catch {
+              console.error(`${name}: invalid or unreadable JSON`);
+              invalid = true;
+            }
+          }
+          const result = validateFlows(files);
+          for (const warning of result.warnings) console.warn("WARNING: " + warning);
+          for (const error of result.errors) console.error("ERROR: " + error);
+          console.log(`Validated ${files.length} flow files: ${result.errors.length} structural errors, ${result.warnings.length} reachability warnings.`);
+          process.exitCode = invalid || result.errors.length ? 1 : 0;
+          NODE
