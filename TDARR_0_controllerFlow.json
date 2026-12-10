@@ -5,6 +5,119 @@
   "tags": "",
   "flowPlugins": [
     {
+      "name": "🧠 | ☠️ Couldn't replace original file. Continuing Anyways.",
+      "sourceRepo": "Community",
+      "pluginName": "resetFlowError",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "zMMsfqSmF",
+      "position": {
+        "x": 2940,
+        "y": -12
+      }
+    },
+    {
+      "name": "🧠 | 🔄 Replace Original File",
+      "sourceRepo": "Community",
+      "pluginName": "replaceOriginalFile",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "KR72qe-V7",
+      "position": {
+        "x": 2736,
+        "y": 0
+      }
+    },
+    {
+      "name": "🧠 | ❓ Are we using checkpoints?",
+      "sourceRepo": "Community",
+      "pluginName": "checkFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "condition": "!=",
+        "value": "true",
+        "variable": "{{{args.userVariables.library.use_checkpoints}}}"
+      },
+      "fpEnabled": true,
+      "id": "vwt3H0WRu",
+      "position": {
+        "x": 2520,
+        "y": 0
+      }
+    },
+    {
+      "name": "🧠 | 🛬 Returned from Subtitle Cleaning Flow",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "IR9QfDDRl",
+      "position": {
+        "x": 2316,
+        "y": 0
+      }
+    },
+    {
+      "name": "🧠 | 🛫 Go To Health Check Flow",
+      "sourceRepo": "Community",
+      "pluginName": "goToFlow",
+      "version": "2.0.0",
+      "inputsDB": {
+        "flowId": "ZnDOFjAoK",
+        "pluginId": "HV73FJ9OC"
+      },
+      "fpEnabled": true,
+      "id": "2_CsLLPRj",
+      "position": {
+        "x": 2100,
+        "y": 0
+      }
+    },
+    {
+      "name": "🧠 | ❓ Have Subtitles Already Been Cleaned?",
+      "sourceRepo": "Community",
+      "pluginName": "checkFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "subs_have_been_cleaned",
+        "value": "true"
+      },
+      "fpEnabled": true,
+      "id": "HdzjApe1k",
+      "position": {
+        "x": 1884,
+        "y": 0
+      }
+    },
+    {
+      "name": "🧠 | ❓ Is Subtitle Cleaning Flow Disabled?",
+      "sourceRepo": "Community",
+      "pluginName": "checkFlowVariable",
+      "version": "1.0.0",
+      "inputsDB": {
+        "variable": "{{{args.userVariables.library.enable_subs_cleaning}}}",
+        "value": "false"
+      },
+      "fpEnabled": true,
+      "id": "Kx0d3oCLK",
+      "position": {
+        "x": 1656,
+        "y": 0
+      }
+    },
+    {
+      "name": "🧠 0) HEALTH CHECK",
+      "sourceRepo": "Community",
+      "pluginName": "comment",
+      "version": "1.0.0",
+      "fpEnabled": true,
+      "id": "6J_UepXDe",
+      "position": {
+        "x": 1392,
+        "y": -24
+      }
+    },
+    {
       "name": "<----- Remove for single-node setup",
       "sourceRepo": "Community",
       "pluginName": "comment",
@@ -1281,6 +1394,55 @@
       "target": "U0uFOidd0",
       "targetHandle": null,
       "id": "fwLJbW_ma"
+    },
+    {
+      "source": "6J_UepXDe",
+      "sourceHandle": "1",
+      "target": "Kx0d3oCLK",
+      "targetHandle": null,
+      "id": "oCdVxQ1In"
+    },
+    {
+      "source": "Kx0d3oCLK",
+      "sourceHandle": "2",
+      "target": "HdzjApe1k",
+      "targetHandle": null,
+      "id": "4gELYQ0YI"
+    },
+    {
+      "source": "HdzjApe1k",
+      "sourceHandle": "2",
+      "target": "2_CsLLPRj",
+      "targetHandle": null,
+      "id": "15mlbSJZ5"
+    },
+    {
+      "source": "2_CsLLPRj",
+      "sourceHandle": "err1",
+      "target": "IR9QfDDRl",
+      "targetHandle": null,
+      "id": "4J_HXpT5d"
+    },
+    {
+      "source": "IR9QfDDRl",
+      "sourceHandle": "1",
+      "target": "vwt3H0WRu",
+      "targetHandle": null,
+      "id": "6Rzji7TMX"
+    },
+    {
+      "source": "vwt3H0WRu",
+      "sourceHandle": "2",
+      "target": "KR72qe-V7",
+      "targetHandle": null,
+      "id": "GkD3NNUkF"
+    },
+    {
+      "source": "KR72qe-V7",
+      "sourceHandle": "err1",
+      "target": "zMMsfqSmF",
+      "targetHandle": null,
+      "id": "N00yS0GcS"
     }
   ]
 }
